@@ -1,0 +1,193 @@
+{
+  "tables": [
+    {
+      "name": "t_ebay_customers",
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT",
+          "distinct_count": 3500,
+          "sample_values": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "name": "customer_id",
+          "type": "VARCHAR",
+          "distinct_count": 3500,
+          "sample_values": [
+            "CUST-5001",
+            "CUST-5023",
+            "CUST-5029",
+            "CUST-5064",
+            "CUST-5110"
+          ]
+        },
+        {
+          "name": "customer_name",
+          "type": "VARCHAR",
+          "distinct_count": 3406,
+          "sample_values": [
+            "Jennifer Smith",
+            "Erica Johnson",
+            "Nancy Brown",
+            "Jessica Smith",
+            "Joseph Smith"
+          ]
+        },
+        {
+          "name": "region",
+          "type": "VARCHAR",
+          "distinct_count": 4,
+          "sample_values": [
+            "West",
+            "North",
+            "East",
+            "South"
+          ]
+        },
+        {
+          "name": "segment",
+          "type": "VARCHAR",
+          "distinct_count": 3,
+          "sample_values": [
+            "Corporate",
+            "Home Office",
+            "Consumer"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "t_ebay_products__2_",
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT",
+          "distinct_count": 120,
+          "sample_values": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "name": "product_id",
+          "type": "VARCHAR",
+          "distinct_count": 120,
+          "sample_values": [
+            "PROD-1014",
+            "PROD-1024",
+            "PROD-1030",
+            "PROD-1035",
+            "PROD-1042"
+          ]
+        },
+        {
+          "name": "product_name",
+          "type": "VARCHAR",
+          "distinct_count": 117,
+          "sample_values": [
+            "Electronics Early",
+            "Home & Kitchen Prove",
+            "Home & Kitchen Fall",
+            "Electronics Perform",
+            "Electronics Guy"
+          ]
+        },
+        {
+          "name": "category",
+          "type": "VARCHAR",
+          "distinct_count": 5,
+          "sample_values": [
+            "Clothing",
+            "Home & Kitchen",
+            "Sports",
+            "Books",
+            "Electronics"
+          ]
+        },
+        {
+          "name": "unit_price",
+          "type": "DOUBLE",
+          "distinct_count": 120,
+          "sample_values": [
+            395.35,
+            652.68,
+            769.31,
+            518.16,
+            75.77
+          ]
+        },
+        {
+          "name": "cost_price",
+          "type": "DOUBLE",
+          "distinct_count": 119,
+          "sample_values": [
+            290.72,
+            428.76,
+            210.86,
+            299.49,
+            58.52
+          ]
+        }
+      ]
+    },
+    {
+      "name": "t_airbnb_hosts",
+      "columns": [
+        {
+          "name": "host_id",
+          "type": "BIGINT",
+          "distinct_count": 1000,
+          "sample_values": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "name": "host_name",
+          "type": "VARCHAR",
+          "distinct_count": 1000,
+          "sample_values": [
+            "Host_15",
+            "Host_18",
+            "Host_32",
+            "Host_53",
+            "Host_58"
+          ]
+        },
+        {
+          "name": "host_country",
+          "type": "VARCHAR",
+          "distinct_count": 6,
+          "sample_values": [
+            "Australia",
+            "UK",
+            "France",
+            "USA",
+            "India"
+          ]
+        },
+        {
+          "name": "is_superhost",
+          "type": "BOOLEAN",
+          "distinct_count": 2,
+          "sample_values": [
+            false,
+            true
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+/* App Shell - The main container */
+.appShell {
+    display: grid;
+    grid-template-rows: 64px 1fr;
+    /* Slimmer, more modern navbar */
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    background: var(--background);
+    position: relative;
+}
+
+/* Navbar - Top Row */
+.navbar {
+    grid-row: 1;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0 24px;
+    background: rgba(11, 11, 15, 0.5);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border-subtle);
+    z-index: 100;
+}
+
+.controls {
+    display: flex;
+    align-items: center;
+}
+
+.controlGroup {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 4px 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.divider {
+    width: 1px;
+    height: 16px;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* Main Grid - Content Area */
+.mainGrid {
+    grid-row: 2;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+    z-index: 10;
+}
+
+/* Sidebar Column */
+.sidebarWrapper {
+    height: 100%;
+    overflow: hidden;
+}
+
+/* Chat Column Area */
+.chatWrapper {
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: radial-gradient(circle at 50% 100%, rgba(168, 85, 247, 0.03), transparent 70%);
+}
+
+/* Ambient Background Glow - Subdued */
+.ambientGlow {
+    position: absolute;
+    bottom: -10%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60vw;
+    height: 30vh;
+    background: radial-gradient(ellipse at center, rgba(168, 85, 247, 0.1), transparent 70%);
+    opacity: 0.3;
+    pointer-events: none;
+    z-index: 0;
+    filter: blur(100px);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .mainGrid {
+        grid-template-columns: 0px 1fr;
+    }
+
+    .sidebarWrapper {
+        display: none;
+    }
+
+    .navbar {
+        height: 56px;
+        padding: 0 16px;
+    }
+}

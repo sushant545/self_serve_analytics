@@ -1,0 +1,23 @@
+entities:
+  orders:
+    table: t_sample
+
+measures:
+  total_orders:
+    sql: COUNT(id)
+    entity: orders
+  total_value:
+    sql: SUM(value)
+    entity: orders
+
+dimensions:
+  name:
+    column: name
+    entity: orders
+  value_class:
+    sql: CASE WHEN value > 15 THEN 'high' ELSE 'low' END
+    entity: orders
+
+synonyms:
+  sales: total_value
+  volume: total_orders

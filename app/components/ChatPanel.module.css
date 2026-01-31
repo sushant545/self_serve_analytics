@@ -1,0 +1,383 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    background: transparent;
+    position: relative;
+    overflow: hidden;
+}
+
+.messages {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 3rem 2rem 5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    /* Tighter, more modern spacing */
+    min-height: 0;
+}
+
+/* Hero Section - Lightweight & Smooth */
+.hero {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    text-align: center;
+    animation: fadeIn 0.6s var(--ease-smooth);
+}
+
+.heroIcon {
+    font-size: 3.5rem;
+    margin-bottom: 1.25rem;
+    background: var(--accent-gradient);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 15px rgba(168, 85, 247, 0.4));
+}
+
+.heroTitle {
+    font-size: 2.25rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    color: var(--foreground);
+    letter-spacing: -0.03em;
+}
+
+.heroSubtitle {
+    font-size: 1rem;
+    color: var(--foreground-secondary);
+    max-width: 460px;
+    line-height: 1.6;
+}
+
+/* Message rows */
+.message {
+    display: flex;
+    width: 100%;
+    animation: slideIn 0.3s var(--ease-smooth) forwards;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.userMessage {
+    justify-content: flex-end;
+}
+
+.assistantMessage {
+    justify-content: flex-start;
+}
+
+/* User Bubble - Gradient Pill (Apple Style) */
+.userBubble {
+    background: var(--accent-gradient);
+    color: white;
+    padding: 12px 18px;
+    border-radius: 18px;
+    max-width: 75%;
+    font-size: 14.5px;
+    font-weight: 500;
+    box-shadow: 0 4px 15px rgba(168, 85, 247, 0.25);
+}
+
+/* Assistant Bubble - Matte Dark Surface */
+.assistantContent {
+    width: 100%;
+    max-width: 90%;
+}
+
+.text {
+    color: var(--foreground);
+    font-size: 14.5px;
+    line-height: 1.7;
+    margin-bottom: 1rem;
+    background: var(--surface-1);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border-subtle);
+    padding: 16px 20px;
+    border-radius: 16px;
+    display: inline-block;
+    box-shadow: var(--shadow-premium);
+}
+
+.error {
+    color: #ff6b6b;
+    background: rgba(255, 107, 107, 0.08);
+    border: 1px solid rgba(255, 107, 107, 0.2);
+    padding: 1rem;
+    border-radius: 12px;
+    font-size: 13px;
+    margin-bottom: 1rem;
+}
+
+/* Result Card - Embedded feel */
+.resultCard {
+    background: rgba(18, 18, 22, 0.6);
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    padding: 20px;
+    margin-top: 0.75rem;
+    box-shadow: var(--shadow-premium);
+}
+
+.resultMeta {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.questionBadge {
+    background: var(--accent-gradient);
+    color: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.timing,
+.healedBadge {
+    font-size: 11px;
+    color: var(--foreground-muted);
+    background: rgba(255, 255, 255, 0.03);
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+}
+
+.resultTitle {
+    color: var(--foreground);
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0 0 0.5rem 0;
+}
+
+.resultDesc {
+    color: var(--foreground-secondary);
+    font-size: 14px;
+    margin: 0 0 1.25rem 0;
+    line-height: 1.5;
+}
+
+/* View Toggle - Subdued */
+.viewToggle {
+    display: inline-flex;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 4px;
+    border-radius: 999px;
+    margin-bottom: 1.25rem;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.toggleBtn {
+    background: transparent;
+    border: none;
+    color: var(--foreground-muted);
+    padding: 0.4rem 1rem;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 150ms var(--ease-smooth);
+}
+
+.toggleBtn:hover {
+    color: var(--foreground);
+}
+
+.toggleBtn.active {
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 4px 12px rgba(168, 85, 247, 0.3);
+}
+
+/* KPI Card - Polished */
+.kpiCard {
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.08), rgba(236, 72, 153, 0.08));
+    border: 1px solid rgba(168, 85, 247, 0.15);
+    border-radius: 16px;
+    padding: 2rem;
+    text-align: center;
+    margin: 1rem 0;
+}
+
+.kpiValue {
+    font-size: 3.5rem;
+    font-weight: 700;
+    background: var(--accent-gradient);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.kpiLabel {
+    color: var(--foreground-secondary);
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-top: 0.5rem;
+    opacity: 0.8;
+}
+
+/* Prompt Bar - Apple Style Refined */
+.inputFormWrapper {
+    padding: 1rem 2rem 2.5rem;
+    background: linear-gradient(to top, var(--background) 60%, transparent);
+    z-index: 100;
+}
+
+.inputForm {
+    width: 100%;
+    max-width: 800px;
+    height: 56px;
+    margin: 0 auto;
+    background: rgba(20, 20, 25, 0.75);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    padding: 0 8px 0 24px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow:
+        0 0 0 1px rgba(168, 85, 247, 0.05),
+        0 8px 40px rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.2s var(--ease-smooth);
+}
+
+.inputForm.center {
+    max-width: 600px;
+    box-shadow:
+        0 0 0 1px rgba(168, 85, 247, 0.2),
+        0 20px 60px rgba(0, 0, 0, 0.7);
+}
+
+.inputForm:focus-within {
+    border-color: rgba(168, 85, 247, 0.4);
+    box-shadow:
+        0 0 0 1px rgba(168, 85, 247, 0.3),
+        0 12px 48px rgba(0, 0, 0, 0.7);
+    transform: translateY(-1px);
+}
+
+.input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: #EDEDED;
+    font-size: 15px;
+    outline: none;
+}
+
+.input::placeholder {
+    color: rgba(255, 255, 255, 0.35);
+}
+
+.sendBtn {
+    background: var(--accent-gradient);
+    color: white;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 150ms var(--ease-smooth);
+    box-shadow: 0 0 12px rgba(168, 85, 247, 0.4);
+}
+
+.sendBtn:hover:not(:disabled) {
+    transform: translateY(-1px) scale(1.05);
+    box-shadow: 0 0 18px rgba(168, 85, 247, 0.6);
+}
+
+.sendBtn:active:not(:disabled) {
+    transform: translateY(0) scale(1);
+}
+
+/* Loading - Subtle & Calm */
+.loadingContainer {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1.25rem;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 999px;
+    width: fit-content;
+    border: 1px solid var(--border-subtle);
+}
+
+.loadingText {
+    font-size: 13px;
+    color: var(--foreground-secondary);
+}
+
+.dot {
+    width: 5px;
+    height: 5px;
+    background: var(--primary);
+    border-radius: 50%;
+    animation: bounce 0.6s infinite alternate;
+}
+
+.dot:nth-child(2) {
+    animation-delay: 0.15s;
+    background: var(--secondary);
+}
+
+.dot:nth-child(3) {
+    animation-delay: 0.3s;
+    background: #60A5FA;
+}
+
+@keyframes bounce {
+    to {
+        transform: translateY(-4px);
+    }
+}
+
+/* SQL Block Polish */
+.sqlSection {
+    margin-top: 1.25rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-top: 1rem;
+}
+
+.sqlToggle {
+    color: var(--primary);
+    background: rgba(168, 85, 247, 0.08);
+    border: 1px solid rgba(168, 85, 247, 0.15);
+    padding: 0.35rem 0.85rem;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.sqlToggle:hover {
+    background: rgba(168, 85, 247, 0.12);
+}
